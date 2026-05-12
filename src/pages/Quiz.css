@@ -1,0 +1,120 @@
+.quiz-page {
+  padding: 20px;
+  padding-top: 40px;
+}
+
+.quiz-header {
+  margin-bottom: 30px;
+}
+
+.timer-pill, .combo-pill {
+  background: rgba(255, 255, 255, 0.05);
+  padding: 8px 16px;
+  border-radius: 20px;
+  gap: 8px;
+  font-weight: 600;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.combo-pill {
+  background: rgba(230, 184, 106, 0.1);
+  border-color: rgba(230, 184, 106, 0.3);
+}
+
+.question-card {
+  text-align: center;
+  padding: 40px 20px;
+  margin-bottom: 30px;
+  background: linear-gradient(180deg, var(--bg-card) 0%, rgba(20,20,20,1) 100%);
+  border-top: 2px solid var(--gold-primary);
+}
+
+.question-number {
+  font-size: 0.9rem;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  font-weight: 700;
+  display: block;
+  margin-bottom: 15px;
+}
+
+.question-text {
+  font-size: 1.5rem;
+  line-height: 1.4;
+}
+
+.options-container {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.option-btn {
+  display: flex;
+  align-items: center;
+  background: var(--bg-card);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  padding: 15px 20px;
+  border-radius: var(--radius-md);
+  color: var(--text-main);
+  font-family: var(--font-sans);
+  font-size: 1.1rem;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.option-btn:hover:not(:disabled) {
+  background: rgba(255, 255, 255, 0.05);
+  transform: translateY(-2px);
+}
+
+.option-indicator {
+  width: 30px;
+  height: 30px;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.1);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-right: 15px;
+  font-weight: 600;
+  color: var(--text-muted);
+}
+
+.option-btn.correct {
+  background: rgba(74, 222, 128, 0.1);
+  border-color: var(--success-green);
+  box-shadow: 0 0 20px var(--success-green-glow);
+}
+
+.option-btn.correct .option-indicator {
+  background: var(--success-green);
+  color: #000;
+}
+
+.option-btn.wrong {
+  background: rgba(239, 68, 68, 0.1);
+  border-color: #ef4444;
+}
+
+.option-btn.wrong .option-indicator {
+  background: #ef4444;
+  color: #fff;
+}
+
+.xp-reward {
+  position: absolute;
+  right: 20px;
+  color: var(--success-green);
+  font-weight: 700;
+  animation: floatUp 1s ease-out forwards;
+}
+
+@keyframes floatUp {
+  0% { opacity: 0; transform: translateY(10px); }
+  20% { opacity: 1; transform: translateY(0); }
+  80% { opacity: 1; transform: translateY(-5px); }
+  100% { opacity: 0; transform: translateY(-15px); }
+}

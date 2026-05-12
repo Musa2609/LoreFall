@@ -1,0 +1,121 @@
+.story-page {
+  height: 100vh;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  padding: 0;
+  margin-top: -80px; /* offset the padding-top from app container if any, but actually it's full screen */
+}
+
+/* Background gradient to simulate art */
+.story-background {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(to bottom, rgba(10,10,10,0.2) 0%, rgba(10,10,10,0.9) 70%, var(--bg-dark) 100%),
+              url('https://images.unsplash.com/photo-1552554700-1c390554c235?q=80&w=1000&auto=format&fit=crop') center/cover;
+  z-index: 1;
+  opacity: 0.8;
+}
+
+.story-top-nav {
+  position: relative;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  padding: 20px;
+  gap: 20px;
+}
+
+.back-btn {
+  background: rgba(0,0,0,0.5);
+  border-radius: 50%;
+  width: 40px;
+  height: 40px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  backdrop-filter: blur(5px);
+}
+
+.story-progress-bg {
+  flex-grow: 1;
+  height: 4px;
+  background-color: rgba(255,255,255,0.2);
+  border-radius: 2px;
+}
+
+.story-progress-fill {
+  height: 100%;
+  background-color: var(--text-main);
+  border-radius: 2px;
+}
+
+.story-content-container {
+  position: relative;
+  z-index: 10;
+  margin-top: auto;
+  padding: 20px;
+  padding-bottom: 120px; /* space for nav */
+}
+
+.dialogue-box {
+  background: linear-gradient(180deg, rgba(20,20,20,0.8) 0%, rgba(10,10,10,0.95) 100%);
+  border: 1px solid rgba(230, 184, 106, 0.2);
+  border-radius: var(--radius-lg);
+  padding: 25px;
+  margin-bottom: 20px;
+  box-shadow: 0 10px 40px rgba(0,0,0,0.8);
+  backdrop-filter: blur(10px);
+}
+
+.character-name {
+  font-size: 1.2rem;
+  margin-bottom: 10px;
+  letter-spacing: 1px;
+}
+
+.dialogue-text {
+  font-size: 1.1rem;
+  line-height: 1.6;
+  font-family: var(--font-serif);
+  color: var(--text-main);
+}
+
+.choices-container {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.choice-btn {
+  background: rgba(20, 20, 20, 0.7);
+  border: 1px solid rgba(230, 184, 106, 0.4);
+  padding: 16px 20px;
+  border-radius: var(--radius-md);
+  color: var(--text-main);
+  font-family: var(--font-sans);
+  font-size: 1rem;
+  text-align: left;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  backdrop-filter: blur(5px);
+}
+
+.choice-btn:hover {
+  background: rgba(230, 184, 106, 0.15);
+  border-color: var(--gold-primary);
+  box-shadow: 0 0 15px rgba(230, 184, 106, 0.2);
+  transform: translateX(5px);
+}
+
+.choice-btn.neutral {
+  border-color: rgba(255, 255, 255, 0.2);
+}
+
+.choice-btn.neutral:hover {
+  border-color: rgba(255, 255, 255, 0.5);
+  background: rgba(255, 255, 255, 0.05);
+}
